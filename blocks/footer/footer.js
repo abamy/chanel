@@ -221,8 +221,10 @@ function buildUtility(section, base, dialog) {
     social.className = 'footer-social';
     social.querySelectorAll(':scope > li').forEach((li) => {
       const sub = li.querySelector(':scope > ul');
-      // Document Authoring wraps a list item's link in a paragraph
-      const a = li.querySelector(':scope > a') || li.querySelector(':scope > p > a');
+      // Document Authoring wraps a list item's link in a paragraph: unwrap it
+      const wrapped = li.querySelector(':scope > p > a');
+      if (wrapped && !li.querySelector(':scope > a')) wrapped.parentElement.replaceWith(wrapped);
+      const a = li.querySelector(':scope > a');
       if (a) {
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
