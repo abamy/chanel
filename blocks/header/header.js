@@ -249,7 +249,13 @@ export default async function decorate(block) {
   const topItems = menuSec ? [...menuSec.querySelectorAll(':scope > ul > li')] : [];
   const groupLists = menuSec ? [...menuSec.querySelectorAll(':scope > ul')] : [];
   topItems.forEach((li, index) => {
-    const a = li.querySelector(':scope > a');
+    // Document Authoring wraps a list item's link in a paragraph: <li><p><a>…</a></p>…
+    let a = li.querySelector(':scope > a');
+    if (!a) {
+      const wrap = li.querySelector(':scope > p:first-child');
+      a = wrap && wrap.children.length === 1 ? wrap.querySelector(':scope > a') : null;
+      if (a) wrap.replaceWith(a);
+    }
     if (!a) return;
     const groupList = li.parentElement;
     const groupIndex = groupLists.indexOf(groupList);

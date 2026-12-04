@@ -38,9 +38,10 @@ function resolveImages(root, base) {
   });
 }
 
+/** Interface icons ship with the code (icons/chanel-*.svg), not with the content. */
 function icon(base, name) {
   const img = el('img', 'footer-icon');
-  img.src = new URL(`images/${name}`, base).href;
+  img.src = `${window.hlx?.codeBasePath || ''}/icons/chanel-${name}`;
   img.alt = '';
   img.setAttribute('aria-hidden', 'true');
   return img;
@@ -220,7 +221,8 @@ function buildUtility(section, base, dialog) {
     social.className = 'footer-social';
     social.querySelectorAll(':scope > li').forEach((li) => {
       const sub = li.querySelector(':scope > ul');
-      const a = li.querySelector(':scope > a');
+      // Document Authoring wraps a list item's link in a paragraph
+      const a = li.querySelector(':scope > a') || li.querySelector(':scope > p > a');
       if (a) {
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
