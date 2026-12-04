@@ -230,10 +230,10 @@ export default {
       WebImporter.rules.adjustImageUrls(element, url, params.originalURL);
     });
 
-    const rawPath = new URL(params.originalURL).pathname
-      .replace(/\/$/, '')
-      .replace(/\.html?$/, '');
-    const path = WebImporter.FileUtils.sanitizePath(rawPath === '' ? '/index' : rawPath);
+    // a URL ending in "/" is a folder page: /gb/fashion/ -> /gb/fashion/index
+    const { pathname } = new URL(params.originalURL);
+    const rawPath = (pathname.endsWith('/') ? `${pathname}index` : pathname).replace(/\.html?$/, '');
+    const path = WebImporter.FileUtils.sanitizePath(rawPath);
 
     return [{
       element: main,
