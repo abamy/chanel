@@ -1,0 +1,37 @@
+{
+  "variantName": "cards-editorial",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "sourceUrl": "https://www.chanel.com/gb/fragrance/",
+  "visualCharacteristics": "Two equal cards (~523px each, ~28px gap), top-aligned: landscape image (aspect ~1.6), centred uppercase display heading, short centred paragraph, underlined uppercase text link.",
+  "contentPattern": {
+    "structure": "one row per card. Cell 1: landscape image. Cell 2: heading, paragraph, and an optional paragraph holding only a link (rendered as an underlined uppercase text link)",
+    "rows": [
+      {
+        "row": 1,
+        "cells": [
+          "Block name"
+        ]
+      },
+      {
+        "row": "2..n (one per card)",
+        "cells": [
+          "Image",
+          "Text: optional badge/eyebrow paragraph, title (heading or linked text), optional subtitle/description, optional price, optional CTA link"
+        ]
+      }
+    ],
+    "notes": "Card text: heading, paragraph, CTA link."
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "description": "Use for editorial promo cards: a landscape image, centred uppercase heading, short paragraph and an underlined uppercase text link. One per row on mobile, two on desktop.",
+    "pagesUsing": [
+      "/gb/fragrance/index"
+    ],
+    "reuseCount": 0,
+    "lastUsed": "2026-12-04T08:29:21Z"
+  },
+  "reuseGuidance": "Reuse for paired service or story promos (gifting, appointments). Use cards-category for label-only tiles and cards-product-slider for products."
+}

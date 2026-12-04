@@ -1,0 +1,36 @@
+{
+  "variantName": "columns-media-text",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "sourceUrl": "https://www.chanel.com/gb/fragrance/",
+  "visualCharacteristics": "Centred pair (~1000px wide) of a ~430px portrait packshot image and a ~340px centred text column (eyebrow, display heading, short paragraph, underlined 'DISCOVER' text link). White background; 64px spacer bands between features.",
+  "contentPattern": {
+    "structure": "one row per feature with two cells: an image-only cell and a text cell (optional eyebrow paragraph, heading, paragraph, and a paragraph holding only a link for the underlined CTA). Put the image cell first for image-left, second for image-right",
+    "rows": [
+      {
+        "row": 1,
+        "cells": [
+          "Block name"
+        ]
+      },
+      {
+        "row": 2,
+        "cells": [
+          "Column 1: image or text (eyebrow, heading, paragraph, link)",
+          "Column 2: the other one; cell order sets which side the image is on"
+        ]
+      }
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "description": "Use for a two-column feature pairing a portrait image with a centred text column (optional eyebrow, heading, paragraph, underlined text link). The cell order sets which side the image is on.",
+    "pagesUsing": [
+      "/gb/fragrance/index"
+    ],
+    "reuseCount": 0,
+    "lastUsed": "2026-12-04T08:29:21Z"
+  },
+  "reuseGuidance": "Reuse for alternating image/text features: put the image cell first for image-left, last for image-right. On mobile the image always stacks above the text."
+}

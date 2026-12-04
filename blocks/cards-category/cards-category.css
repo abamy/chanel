@@ -1,0 +1,102 @@
+/* values from .puls-mediumpush ul computed styles (migration-work/cards-category-extracted.css) */
+.cards-category ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 54px 19px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.cards-category .cards-category-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  text-align: center;
+}
+
+.cards-category .cards-category-image {
+  padding-bottom: 27px;
+}
+
+.cards-category .cards-category-image picture {
+  display: block;
+}
+
+.cards-category .cards-category-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.cards-category .cards-category-body p,
+.cards-category .cards-category-body h2,
+.cards-category .cards-category-body h3,
+.cards-category .cards-category-body h4 {
+  margin: 0;
+  font-family: var(--display-font-family);
+  font-size: var(--body-font-size-xs);
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: var(--label-letter-spacing);
+  text-transform: uppercase;
+  color: var(--text-color);
+}
+
+main .cards-category a.cards-category-link:any-link {
+  color: var(--text-color);
+  font-size: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+main .cards-category a.cards-category-link:any-link:hover,
+main .cards-category a.cards-category-link:any-link:focus-visible {
+  color: var(--link-hover-color);
+}
+
+/* the label link covers the whole tile */
+.cards-category .cards-category-card.is-linked .cards-category-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+@media (width >= 900px) {
+  .cards-category ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+
+@media (width >= 1200px) {
+  .cards-category ul {
+    gap: 28px;
+  }
+}
+
+/* section heading above the block (default content), as on the source */
+main .section.cards-category-container .default-content-wrapper h2 {
+  margin: 0 0 45px;
+  font-family: var(--display-font-family);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: 1.2px;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--text-color);
+}
+
+@media (width >= 900px) {
+  main .section.cards-category-container .default-content-wrapper h2 {
+    font-size: 30px;
+    line-height: 38px;
+    letter-spacing: 1.8px;
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "variantName": "hero-split",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "sourceUrl": "https://www.chanel.com/gb/fragrance/",
+  "visualCharacteristics": "Desktop: one full-width art-directed image (aspect 3.2, 5760x1800) whose right half is a plain #fafafa field; text block positioned middle-right over that field (black display heading, outlined black-border 'DISCOVER' button), so it reads as image-left / light-grey-panel-right. Mobile (<961px): separate portrait crop (aspect 0.9375) with the text stacked below the image (flex-direction: column-reverse). The #fafafa panel is part of the photo, so the section is not colored and gets no style.",
+  "contentPattern": {
+    "structure": "row 1 holds the images (desktop picture first, optional portrait mobile picture second); row 2 holds an optional eyebrow paragraph, a heading, an optional paragraph and one link (the outlined CTA). Rows can be merged into one cell; pictures are found anywhere",
+    "rows": [
+      {
+        "row": 1,
+        "cells": [
+          "Block name"
+        ]
+      },
+      {
+        "row": 2,
+        "cells": [
+          "Image: desktop picture, then optional mobile picture (art-directed crop)"
+        ]
+      },
+      {
+        "row": 3,
+        "cells": [
+          "Eyebrow (optional), Title (heading), paragraph (optional), Call-to-Action link"
+        ]
+      }
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "description": "Use for a campaign hero where one wide art-directed photo carries a plain panel on its right half: heading, optional eyebrow and paragraph, and an outlined call-to-action sit over that panel on desktop and stack below a separate portrait image on mobile.",
+    "pagesUsing": [
+      "/gb/fragrance/index"
+    ],
+    "reuseCount": 0,
+    "lastUsed": "2026-12-04T08:29:21Z"
+  },
+  "reuseGuidance": "Reuse for split image/text campaign banners where the text panel is painted into the photo. Put the desktop image first and an optional portrait crop second in the image row. Use hero-fullbleed when the text overlays the photo bottom-centred and the whole hero links."
+}

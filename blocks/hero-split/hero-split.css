@@ -1,0 +1,191 @@
+/* full-bleed: let the block wrapper span the viewport */
+main > .section > .hero-split-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+.hero-split {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 27px;
+  text-align: center;
+}
+
+.hero-split .hero-split-media {
+  width: 100%;
+}
+
+.hero-split .hero-split-media picture {
+  display: block;
+}
+
+.hero-split .hero-split-media img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 0.9375;
+  object-fit: cover;
+}
+
+.hero-split:not(.has-mobile-image) .hero-split-media img {
+  aspect-ratio: 3.2;
+}
+
+/* mobile: show the portrait crop when one is authored */
+.hero-split.has-mobile-image .hero-split-image-desktop {
+  display: none;
+}
+
+/* mobile: text stacked below the image */
+.hero-split .hero-split-content {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 89.3333%;
+  padding: 0;
+  color: var(--text-color);
+}
+
+.hero-split .hero-split-content p,
+.hero-split .hero-split-content h1,
+.hero-split .hero-split-content h2,
+.hero-split .hero-split-content h3,
+.hero-split .hero-split-content h4 {
+  width: 100%;
+  margin: 0;
+}
+
+.hero-split .hero-split-content .hero-split-eyebrow {
+  margin-bottom: 5px;
+  font-family: var(--display-font-family);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: var(--label-letter-spacing);
+  text-transform: uppercase;
+}
+
+.hero-split .hero-split-content h1,
+.hero-split .hero-split-content h2,
+.hero-split .hero-split-content h3,
+.hero-split .hero-split-content h4 {
+  color: var(--text-color);
+  font-family: var(--display-font-family);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: var(--heading-letter-spacing);
+  text-transform: uppercase;
+}
+
+.hero-split .hero-split-content p {
+  color: var(--black-color);
+  font-family: "abchanel-2022", "helvetica-adjusted-abchanel-2022", helvetica, open-sans, sans-serif-light, sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 20px;
+}
+
+/* CTA: outlined button, whatever button style the author applied */
+.hero-split .hero-split-content .hero-split-cta-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+main .hero-split a.hero-split-cta:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--button-min-width);
+  min-height: var(--button-height);
+  margin: 0;
+  border: 1px solid var(--text-color);
+  border-radius: 0;
+  padding: var(--button-padding);
+  background-color: transparent;
+  color: var(--text-color);
+  font-family: var(--display-font-family);
+  font-size: var(--button-font-size);
+  font-weight: 600;
+  line-height: var(--button-line-height);
+  letter-spacing: var(--label-letter-spacing);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: var(--button-transition);
+}
+
+main .hero-split a.hero-split-cta:any-link:hover,
+main .hero-split a.hero-split-cta:any-link:focus-visible {
+  border-color: var(--light-color);
+  background-color: var(--light-color);
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+@media (width >= 601px) {
+  .hero-split .hero-split-content {
+    width: 55.3125%;
+  }
+
+  .hero-split .hero-split-content h1,
+  .hero-split .hero-split-content h2,
+  .hero-split .hero-split-content h3,
+  .hero-split .hero-split-content h4 {
+    font-size: 25px;
+    line-height: 32px;
+  }
+}
+
+@media (width >= 961px) {
+  .hero-split {
+    gap: 0;
+  }
+
+  .hero-split .hero-split-media img,
+  .hero-split:not(.has-mobile-image) .hero-split-media img {
+    aspect-ratio: 3.2;
+  }
+
+  .hero-split.has-mobile-image .hero-split-image-desktop {
+    display: block;
+  }
+
+  .hero-split.has-mobile-image .hero-split-image-mobile {
+    display: none;
+  }
+
+  /* desktop: text block centred vertically over the plain right half of the image */
+  .hero-split .hero-split-content {
+    position: absolute;
+    inset: 0 7.9167% 0 auto;
+    justify-content: center;
+    width: 41.1667%;
+  }
+
+  .hero-split.no-image .hero-split-content {
+    position: static;
+    width: 100%;
+  }
+
+  .hero-split .hero-split-content h1,
+  .hero-split .hero-split-content h2,
+  .hero-split .hero-split-content h3,
+  .hero-split .hero-split-content h4 {
+    font-size: 30px;
+    line-height: 38px;
+  }
+}
+
+@media (width >= 1201px) {
+  .hero-split .hero-split-content {
+    right: 8.0556%;
+    width: 40.9722%;
+  }
+}

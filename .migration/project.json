@@ -1,0 +1,12 @@
+{
+  "type": "da",
+  "sites": {
+    "chanel": {
+      "previewOrg": "abamy",
+      "previewSite": "chanel",
+      "contentHostUrl": "https://content.da.live/abamy/chanel/",
+      "libraryUrl": "https://main--sta-boilerplate--aemdemos.aem.page/tools/sidekick/library.json",
+      "botProtected": true
+    }
+  }
+}

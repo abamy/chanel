@@ -1,0 +1,82 @@
+/*
+ * CHANEL brand tokens, taken from the computed styles of https://www.chanel.com/gb/
+ * (see migration-work/brand.json and migration-work/source-css/).
+ */
+
+:root {
+  /* colors */
+  --background-color: #fff;
+  --light-color: #f1f1f1;
+  --dark-color: #767676;
+  --text-color: #1d1d1d;
+  --text-muted-color: #767676;
+  --text-inverse-color: #f9f9f9;
+  --black-color: #000;
+  --border-color: #d8d8d8;
+  --link-color: #1d1d1d;
+  --link-hover-color: #767676;
+
+  /* fonts */
+  --display-font-family: abchanel-2022, arial-adjusted-abchanel-2022, arial, helvetica, sans-serif;
+  --body-font-family: helvetica, open-sans, arial, sans-serif;
+  --heading-font-family: var(--display-font-family);
+
+  /* body sizes (mobile) */
+  --body-font-size-m: 16px;
+  --body-font-size-s: 14px;
+  --body-font-size-xs: 12px;
+
+  /* heading sizes (mobile) */
+  --heading-font-size-xxl: 25px;
+  --heading-font-size-xl: 20px;
+  --heading-font-size-l: 18px;
+  --heading-font-size-m: 16px;
+  --heading-font-size-s: 14px;
+  --heading-font-size-xs: 12px;
+
+  /* letter spacing */
+  --heading-letter-spacing: 0.06em;
+  --label-letter-spacing: 0.7px;
+
+  /* buttons */
+  --button-font-size: 11px;
+  --button-line-height: 16px;
+  --button-min-width: 120px;
+  --button-height: 48px;
+  --button-padding: 9px 18px;
+  --button-transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+
+  /* spacing */
+  --section-spacing: 40px;
+  --content-max-width: 1200px;
+
+  /* nav font (ABChanel Corpo) */
+  --nav-font-family: abchanel-corpo, arial-adjusted-abchanel-corpo, arial, helvetica, sans-serif;
+
+  /* nav height (mobile: 8px top border + 51px bar) */
+  --nav-height: 59px;
+}
+
+@media (width >= 900px) {
+  :root {
+    /* body sizes (desktop) */
+    --body-font-size-m: 16px;
+    --body-font-size-s: 14px;
+    --body-font-size-xs: 12px;
+
+    /* heading sizes (desktop) */
+    --heading-font-size-xxl: 30px;
+    --heading-font-size-xl: 25px;
+    --heading-font-size-l: 20px;
+    --heading-font-size-m: 18px;
+    --heading-font-size-s: 14px;
+    --heading-font-size-xs: 12px;
+  }
+}
+
+@media (width >= 1200px) {
+  :root {
+    /* nav height (8px top border + 78px logo row + 54px menu row) */
+    --nav-height: 140px;
+  }
+}

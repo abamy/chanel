@@ -1,0 +1,205 @@
+/* full-bleed: let the block wrapper span the viewport */
+main > .section > .hero-fullbleed-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+/* stacked campaign banners sit flush, as on the source */
+main > .section.hero-fullbleed-container {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.hero-fullbleed {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* background media sits behind the in-flow content */
+.hero-fullbleed .hero-fullbleed-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero-fullbleed .hero-fullbleed-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-fullbleed .hero-fullbleed-media img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.hero-fullbleed.has-mobile-image .hero-fullbleed-image-desktop {
+  display: none;
+}
+
+/* text block: bottom-centred */
+.hero-fullbleed .hero-fullbleed-content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 89.3333%;
+  padding: 0 0 40vw;
+  color: var(--text-inverse-color);
+}
+
+.hero-fullbleed .hero-fullbleed-content p,
+.hero-fullbleed .hero-fullbleed-content h1,
+.hero-fullbleed .hero-fullbleed-content h2,
+.hero-fullbleed .hero-fullbleed-content h3 {
+  margin: 0;
+  color: var(--text-inverse-color);
+  font-family: var(--display-font-family);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.hero-fullbleed .hero-fullbleed-content .hero-fullbleed-eyebrow {
+  margin-bottom: 5px;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: var(--label-letter-spacing);
+}
+
+.hero-fullbleed .hero-fullbleed-content h1,
+.hero-fullbleed .hero-fullbleed-content h2,
+.hero-fullbleed .hero-fullbleed-content h3 {
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: 1.2px;
+}
+
+/* CTA: white primary button */
+.hero-fullbleed .hero-fullbleed-content .hero-fullbleed-cta-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+main .hero-fullbleed a.hero-fullbleed-cta:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--button-min-width);
+  height: var(--button-height);
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: var(--button-padding);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: var(--display-font-family);
+  font-size: var(--button-font-size);
+  font-weight: 600;
+  line-height: var(--button-line-height);
+  letter-spacing: var(--label-letter-spacing);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: var(--button-transition);
+}
+
+main .hero-fullbleed a.hero-fullbleed-cta:any-link:hover,
+main .hero-fullbleed a.hero-fullbleed-cta:any-link:focus-visible {
+  background-color: var(--light-color);
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+/* stretch the CTA over the whole hero so all of it is clickable */
+.hero-fullbleed.is-linked .hero-fullbleed-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hero-fullbleed.no-image .hero-fullbleed-content,
+.hero-fullbleed.no-image .hero-fullbleed-content p,
+.hero-fullbleed.no-image .hero-fullbleed-content h1,
+.hero-fullbleed.no-image .hero-fullbleed-content h2,
+.hero-fullbleed.no-image .hero-fullbleed-content h3 {
+  color: var(--text-color);
+}
+
+/* auto-height option: the banner is as tall as its photo (category landing pages) */
+.hero-fullbleed.auto-height {
+  display: block;
+  height: auto;
+}
+
+.hero-fullbleed.auto-height .hero-fullbleed-media {
+  position: relative;
+  inset: auto;
+}
+
+.hero-fullbleed.auto-height .hero-fullbleed-media picture,
+.hero-fullbleed.auto-height .hero-fullbleed-media img {
+  height: auto;
+}
+
+.hero-fullbleed.auto-height .hero-fullbleed-content {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  padding-bottom: 10vw;
+  transform: translateX(-50%);
+}
+
+@media (width >= 601px) {
+  .hero-fullbleed.has-mobile-image .hero-fullbleed-image-desktop {
+    display: block;
+  }
+
+  .hero-fullbleed.has-mobile-image .hero-fullbleed-image-mobile {
+    display: none;
+  }
+
+  .hero-fullbleed .hero-fullbleed-content {
+    min-width: 55.3125%;
+    max-width: 58.3125%;
+    padding-bottom: 10vw;
+  }
+
+  .hero-fullbleed .hero-fullbleed-content h1,
+  .hero-fullbleed .hero-fullbleed-content h2,
+  .hero-fullbleed .hero-fullbleed-content h3 {
+    font-size: 25px;
+    line-height: 32px;
+    letter-spacing: 1.5px;
+  }
+}
+
+@media (width >= 961px) {
+  .hero-fullbleed .hero-fullbleed-content {
+    min-width: 55.2778%;
+    max-width: 55.2778%;
+  }
+
+  .hero-fullbleed.auto-height .hero-fullbleed-content {
+    padding-bottom: 5vw;
+  }
+
+  .hero-fullbleed .hero-fullbleed-content h1,
+  .hero-fullbleed .hero-fullbleed-content h2,
+  .hero-fullbleed .hero-fullbleed-content h3 {
+    font-size: 30px;
+    line-height: 38px;
+    letter-spacing: 1.8px;
+  }
+}

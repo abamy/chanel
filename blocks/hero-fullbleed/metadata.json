@@ -1,0 +1,41 @@
+{
+  "variantName": "hero-fullbleed",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "sourceUrl": "https://www.chanel.com/gb/",
+  "visualCharacteristics": "Full-viewport-width background photo, white overlaid text bottom-centred, eyebrow + display heading + white primary CTA, entire hero clickable",
+  "contentPattern": {
+    "rows": [
+      {
+        "row": 1,
+        "cells": [
+          "Block name (hero-fullbleed)"
+        ]
+      },
+      {
+        "row": 2,
+        "cells": [
+          "Background image: desktop picture, optional second picture used on mobile"
+        ]
+      },
+      {
+        "row": 3,
+        "cells": [
+          "Eyebrow paragraph, Title (heading), Call-to-Action link (optional)"
+        ]
+      }
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "description": "Use for a single full-bleed campaign hero: a large background photograph with a short eyebrow, a display heading and one call to action, where the whole image links to the CTA destination.",
+    "pagesUsing": [
+      "/gb/index",
+      "/gb/fashion/index"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-03T20:58:57Z"
+  },
+  "reuseGuidance": "Reuse for any edge-to-edge image hero with bottom-centred overlaid text and a single link. Add a second picture in the image row to serve a different crop on mobile. Use the plain hero block for contained or non-linked heroes."
+}

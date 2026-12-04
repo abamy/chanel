@@ -1,0 +1,37 @@
+{
+  "variantName": "cards-category",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "sourceUrl": "https://www.chanel.com/gb/fragrance/",
+  "visualCharacteristics": "Centred uppercase H2 'SHOP BY CATEGORY' (margin-bottom 45px), then 4 equal tiles (~247px each, ~28px gap) in one row on desktop: a square bottle image with a small uppercase label below, each tile linking to a category page.",
+  "contentPattern": {
+    "structure": "one row per tile. Cell 1: image. Cell 2: one link whose text is the category label; the link makes the whole tile clickable",
+    "rows": [
+      {
+        "row": 1,
+        "cells": [
+          "Block name"
+        ]
+      },
+      {
+        "row": "2..n (one per card)",
+        "cells": [
+          "Image",
+          "Text: optional badge/eyebrow paragraph, title (heading or linked text), optional subtitle/description, optional price, optional CTA link"
+        ]
+      }
+    ],
+    "notes": "Card text: one linked label."
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "description": "Use for a row of category tiles: a square product image with a short uppercase label linking to a category page. 2 per row on mobile, 4 on desktop; the whole tile is clickable.",
+    "pagesUsing": [
+      "/gb/fragrance/index"
+    ],
+    "reuseCount": 0,
+    "lastUsed": "2026-12-04T08:29:21Z"
+  },
+  "reuseGuidance": "Reuse for shop-by-category or collection entry tiles with one link each. Use cards-editorial when tiles need a heading, paragraph and CTA."
+}

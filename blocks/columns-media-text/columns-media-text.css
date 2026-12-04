@@ -1,0 +1,159 @@
+/*
+ * columns-media-text: portrait packshot beside a centred text column.
+ * Values from the computed styles of .puls-container.puls-editopush on chanel.com/gb/fragrance
+ * (see migration-work/columns-media-text-extracted.css).
+ */
+
+.columns-media-text {
+  padding: 20px 0;
+}
+
+/* mobile: stacked, image always on top */
+.columns-media-text .columns-media-text-row {
+  display: flex;
+  flex-direction: column;
+  gap: 27px;
+}
+
+.columns-media-text .columns-media-text-row.is-image-last {
+  flex-direction: column-reverse;
+}
+
+.columns-media-text .columns-media-text-row.is-single {
+  align-items: center;
+}
+
+.columns-media-text .columns-media-text-image picture {
+  display: block;
+}
+
+.columns-media-text .columns-media-text-image p {
+  margin: 0;
+}
+
+.columns-media-text .columns-media-text-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1948 / 2596;
+  object-fit: cover;
+}
+
+.columns-media-text .columns-media-text-text {
+  box-sizing: border-box;
+  color: var(--text-color);
+  text-align: center;
+}
+
+.columns-media-text .columns-media-text-text p,
+.columns-media-text .columns-media-text-text h1,
+.columns-media-text .columns-media-text-text h2,
+.columns-media-text .columns-media-text-text h3,
+.columns-media-text .columns-media-text-text h4 {
+  margin: 0;
+}
+
+/* eyebrow: small uppercase label above the heading */
+.columns-media-text .columns-media-text-text p.columns-media-text-eyebrow {
+  margin-bottom: 5px;
+  color: var(--text-color);
+  font-family: var(--display-font-family);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: var(--label-letter-spacing);
+  text-transform: uppercase;
+}
+
+.columns-media-text .columns-media-text-text h1,
+.columns-media-text .columns-media-text-text h2,
+.columns-media-text .columns-media-text-text h3,
+.columns-media-text .columns-media-text-text h4 {
+  color: var(--text-color);
+  font-family: var(--display-font-family);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: var(--heading-letter-spacing);
+  text-transform: uppercase;
+}
+
+.columns-media-text .columns-media-text-text p {
+  color: var(--text-color);
+  font-family: "abchanel-2022", "helvetica-adjusted-abchanel-2022", helvetica, open-sans, sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 20px;
+  letter-spacing: normal;
+}
+
+/* CTA: underlined uppercase text link (or plain label when there is no link) */
+.columns-media-text .columns-media-text-text p.columns-media-text-cta {
+  margin-top: 18px;
+  font-family: var(--display-font-family);
+  font-size: var(--button-font-size);
+  font-weight: 600;
+  line-height: 24px;
+}
+
+main .columns-media-text .columns-media-text-cta a:any-link,
+.columns-media-text .columns-media-text-cta .columns-media-text-cta-label {
+  padding-bottom: 5px;
+  border-bottom: 1px solid currentcolor;
+  color: var(--text-color);
+  font-family: var(--display-font-family);
+  font-size: var(--button-font-size);
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: var(--label-letter-spacing);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+main .columns-media-text .columns-media-text-cta a:any-link:hover,
+main .columns-media-text .columns-media-text-cta a:any-link:focus-visible {
+  color: var(--link-hover-color);
+}
+
+@media (width >= 900px) {
+  .columns-media-text {
+    padding: 30px 0;
+  }
+
+  /* desktop: two equal columns in cell order, pair centred */
+  .columns-media-text .columns-media-text-row,
+  .columns-media-text .columns-media-text-row.is-image-last {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 22px;
+    width: min(100%, 69.6vw);
+    margin: 0 auto;
+  }
+
+  .columns-media-text .columns-media-text-image,
+  .columns-media-text .columns-media-text-text {
+    min-width: 0;
+  }
+
+  /* text content is ~79% of its column, centred */
+  .columns-media-text .columns-media-text-text {
+    padding: 0 10.575%;
+  }
+
+  .columns-media-text .columns-media-text-text h1,
+  .columns-media-text .columns-media-text-text h2,
+  .columns-media-text .columns-media-text-text h3,
+  .columns-media-text .columns-media-text-text h4 {
+    font-size: 30px;
+    line-height: 38px;
+  }
+}
+
+@media (width >= 1200px) {
+  .columns-media-text .columns-media-text-row,
+  .columns-media-text .columns-media-text-row.is-image-last {
+    gap: 28px;
+  }
+}
