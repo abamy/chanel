@@ -4,7 +4,9 @@
 /**
  * Parser for hero-split (base block: hero).
  * Source: CHANEL puls Hero container ([data-blocktype="Container"][data-subtype="Hero"]),
- * e.g. "GIVE YOUR BEST, GIVE CHANEL" and "THE PERFECT GIFT" on /gb/fragrance/.
+ * e.g. "GIVE YOUR BEST, GIVE CHANEL" and "THE PERFECT GIFT" on /gb/fragrance/ and /gb/makeup/.
+ * The eyebrow is either a <br>-separated first line of the heading or (Makeup) a
+ * subtitle span directly followed by the heading span.
  *
  * Output table (1 column):
  *   row 1: desktop picture, optional mobile picture
@@ -118,6 +120,25 @@ export default function parse(element, { document }) {
     if (heading) {
       const segs = brSegments(heading);
       if (!segs.length) return;
+      // Eyebrow and title in one heading without a <br> (e.g. /gb/makeup/):
+      // a subtitle span then a heading span. Split only when the two spans hold
+      // the heading's whole text, so nothing is dropped.
+      if (segs.length === 1) {
+        const subEl = heading.querySelector('span[class*="Text_subtitle"]');
+        const titleEl = heading.querySelector('span[class*="Text_heading"]');
+        const sub = subEl ? clean(subEl.textContent) : '';
+        const title = titleEl ? clean(titleEl.textContent) : '';
+        if (sub && title && !subEl.contains(titleEl) && !titleEl.contains(subEl)
+          && clean(`${sub} ${title}`) === segs[0]) {
+          const p = document.createElement('p');
+          p.textContent = sub;
+          contentCell.push(p);
+          const h = document.createElement('h2');
+          h.textContent = title;
+          contentCell.push(h);
+          return;
+        }
+      }
       if (segs.length > 1) {
         const p = document.createElement('p');
         p.textContent = segs[0];

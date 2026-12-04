@@ -159,10 +159,11 @@
     {
       "name": "fragrance-landing",
       "urls": [
-        "https://www.chanel.com/gb/fragrance/"
+        "https://www.chanel.com/gb/fragrance/",
+        "https://www.chanel.com/gb/makeup/"
       ],
       "representativeUrl": "https://www.chanel.com/gb/fragrance/",
-      "description": "CHANEL UK beauty category landing page (Fragrance): split hero, product carousel, editorial features, category cards",
+      "description": "CHANEL UK beauty category landing pages (Fragrance, Makeup): split hero, product slider, editorial features, category cards",
       "blocks": [
         {
           "name": "hero-split",
@@ -182,21 +183,25 @@
           "name": "columns-media-text",
           "instances": [
             ".puls-container.puls-editopush",
-            "[data-blocktype=\"Container\"][data-subtype=\"EditoPush\"]"
+            "[data-blocktype=\"Container\"][data-subtype=\"EditoPush\"]",
+            ".puls-container.puls-edito",
+            "[data-blocktype=\"Container\"][data-subtype=\"Edito\"]"
           ]
         },
         {
           "name": "cards-category",
           "instances": [
-            ".puls-mediumpush ul",
-            "[data-subtype=\"MediumPush\"] ul[data-test=\"layout\"]"
+            ".puls-mediumpush ul:not(:has([data-blocktype=\"CTA\"]))",
+            "[data-subtype=\"MediumPush\"] ul[data-test=\"layout\"]:not(:has([data-blocktype=\"CTA\"]))"
           ]
         },
         {
           "name": "cards-editorial",
           "instances": [
             ".puls-root-block > * > .positioner-container > .puls-container > ul",
-            "[data-blocktype=\"Container\"]:not([data-subtype]) > ul[data-test=\"layout\"]:has(> li > [data-subtype=\"Push\"] [data-blocktype=\"CTA\"])"
+            "[data-blocktype=\"Container\"]:not([data-subtype]) > ul[data-test=\"layout\"]:has(> li > [data-subtype=\"Push\"] [data-blocktype=\"CTA\"])",
+            ".puls-mediumpush .puls-container > div > ul:has(> li > .puls-push .puls-cta)",
+            "[data-subtype=\"MediumPush\"] [data-blocktype=\"Container\"]:not([data-subtype]) > div > ul[data-test=\"layout\"]:has(> li > [data-subtype=\"Push\"] [data-blocktype=\"CTA\"])"
           ]
         }
       ],
@@ -234,7 +239,7 @@
           "id": "s3",
           "name": "Feature - Paris - St. Moritz (text left, image right)",
           "selector": [
-            ".puls-root-block > * > section.positioner-container:has(> .puls-editopush):not(section.positioner-container:has(> .puls-editopush) ~ section)",
+            ".puls-root-block > * > section.positioner-container:has(> :is(.puls-editopush, .puls-edito)):not(section.positioner-container:has(> :is(.puls-editopush, .puls-edito)) ~ section)",
             "#_qf1c8dbo1 > div.Layout_root__Xjh8y.layout__qf1c8dbo1.puls-noRowMargin.puls-flex-direction-column > section.positioner__z9mxysxgc.Block_root__SCqoy.puls-noColPadding.positioner-container.Positioner_root__N1nSO"
           ],
           "style": null,
@@ -247,7 +252,7 @@
           "id": "s4",
           "name": "Feature - The fragrance selection (image left, text right)",
           "selector": [
-            ".puls-root-block > * > section.positioner-container:has(> .puls-editopush) ~ section.positioner-container:has(> .puls-editopush):has(~ section > .puls-editopush)",
+            ".puls-root-block > * > section.positioner-container:has(> :is(.puls-editopush, .puls-edito)) ~ section.positioner-container:has(> :is(.puls-editopush, .puls-edito)):has(~ section > :is(.puls-editopush, .puls-edito))",
             "#_qf1c8dbo1 > div.Layout_root__Xjh8y.layout__qf1c8dbo1.puls-noRowMargin.puls-flex-direction-column > section.positioner__ivuluonh8.Block_root__SCqoy.puls-noColPadding.positioner-container.Positioner_root__N1nSO"
           ],
           "style": null,
@@ -260,7 +265,7 @@
           "id": "s5",
           "name": "Feature - The 1957 and Gardenia duo set (text left, image right)",
           "selector": [
-            ".puls-root-block > * > section.positioner-container:has(> .puls-editopush):not(:has(~ section > .puls-editopush))",
+            ".puls-root-block > * > section.positioner-container:has(> :is(.puls-editopush, .puls-edito)):not(:has(~ section > :is(.puls-editopush, .puls-edito)))",
             "#_qf1c8dbo1 > div.Layout_root__Xjh8y.layout__qf1c8dbo1.puls-noRowMargin.puls-flex-direction-column > section.positioner__c3rra14fg.Block_root__SCqoy.puls-noColPadding.positioner-container.Positioner_root__N1nSO"
           ],
           "style": null,
@@ -273,7 +278,7 @@
           "id": "s6",
           "name": "Shop by category",
           "selector": [
-            ".puls-root-block > * > section.positioner-container:has(> .puls-mediumpush)",
+            ".puls-root-block > * > section.positioner-container:has(> .puls-mediumpush):not(:has([data-blocktype=\"CTA\"]))",
             "#_qf1c8dbo1 > div.Layout_root__Xjh8y.layout__qf1c8dbo1.puls-noRowMargin.puls-flex-direction-column > section.positioner__c88xd1r2v.Block_root__SCqoy.puls-noColPadding.positioner-container.Positioner_root__N1nSO"
           ],
           "style": null,
@@ -281,7 +286,7 @@
             "cards-category"
           ],
           "defaultContent": [
-            ".puls-mediumpush .positioner-text h2"
+            ".puls-mediumpush .positioner-text h2:not(.puls-push h2)"
           ]
         },
         {
@@ -301,7 +306,7 @@
           "id": "s8",
           "name": "Editorial - Gifting service and Les Rendez-vous CHANEL",
           "selector": [
-            ".puls-root-block > * > div.positioner-container:has(> .puls-container > ul)",
+            ".puls-root-block > * > .positioner-container:has(> .puls-container ul[data-test=\"layout\"] > li > [data-subtype=\"Push\"] [data-blocktype=\"CTA\"])",
             "#_qf1c8dbo1 > div.Layout_root__Xjh8y.layout__qf1c8dbo1.puls-noRowMargin.puls-flex-direction-column > div.positioner__o7ftj3mhe.Block_root__SCqoy.puls-noColPadding.positioner-container.Positioner_root__N1nSO"
           ],
           "style": null,

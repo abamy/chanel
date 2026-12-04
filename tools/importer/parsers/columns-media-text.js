@@ -3,7 +3,8 @@
 
 /**
  * Parser for columns-media-text (base block: columns).
- * Source: CHANEL puls EditoPush container ([data-blocktype="Container"][data-subtype="EditoPush"]).
+ * Source: CHANEL puls EditoPush container ([data-blocktype="Container"][data-subtype="EditoPush"],
+ * /gb/fragrance/) and the same-layout Edito container ([data-subtype="Edito"], /gb/makeup/).
  *
  * Output table: one row, two cells in desktop visual order.
  *   text cell : optional eyebrow <p>, <h2>, paragraph(s), CTA <p><a></a></p>
@@ -91,6 +92,24 @@ export default function parse(element, { document }) {
       if (hLink && !headingHref) headingHref = hLink.getAttribute('href');
       const segs = brSegments(heading);
       if (!segs.length) return;
+      // Eyebrow and title without a <br>: subtitle span then heading span. Split only
+      // when the two spans hold the heading's whole text, so nothing is dropped.
+      if (segs.length === 1) {
+        const subEl = heading.querySelector('span[class*="Text_subtitle"]');
+        const titleEl = heading.querySelector('span[class*="Text_heading"]');
+        const sub = subEl ? clean(subEl.textContent) : '';
+        const title = titleEl ? clean(titleEl.textContent) : '';
+        if (sub && title && !subEl.contains(titleEl) && !titleEl.contains(subEl)
+          && clean(`${sub} ${title}`) === segs[0]) {
+          const p = document.createElement('p');
+          p.textContent = sub;
+          textCell.push(p);
+          const h = document.createElement('h2');
+          h.textContent = title;
+          textCell.push(h);
+          return;
+        }
+      }
       if (segs.length > 1) {
         const p = document.createElement('p');
         p.textContent = segs[0];
@@ -98,6 +117,28 @@ export default function parse(element, { document }) {
       }
       const h = document.createElement('h2');
       h.textContent = segs.length > 1 ? segs.slice(1).join(' ') : segs[0];
+      textCell.push(h);
+      return;
+    }
+    // Title styled as a heading but not marked up as one (e.g. "THE HOLIDAY MAKEUP
+    // SELECTION" on /gb/makeup/: <div class="Text_subtitle"><p>&nbsp;</p><span
+    // class="Text_heading2">…</span></div>). Any other text in the block is kept
+    // as a paragraph before the heading.
+    const headingSpan = tb.querySelector('[class*="Text_heading"]');
+    const spanTitle = headingSpan ? clean(headingSpan.textContent) : '';
+    if (spanTitle) {
+      const rest = tb.cloneNode(true);
+      rest.querySelectorAll('style, script').forEach((n) => n.remove());
+      const restHeading = rest.querySelector('[class*="Text_heading"]');
+      if (restHeading) restHeading.remove();
+      const restText = clean(rest.textContent);
+      if (restText) {
+        const p = document.createElement('p');
+        p.textContent = restText;
+        textCell.push(p);
+      }
+      const h = document.createElement('h2');
+      h.textContent = spanTitle;
       textCell.push(h);
       return;
     }
